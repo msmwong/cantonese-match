@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-audio="bundled">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173a36">
+<meta name="description" content="Flip picture cards and learn everyday words in Hong Kong Cantonese.">
+<title>Cantonese Match</title>
+<style>
+:root{color-scheme:light;--ink:#173a36;--jade:#225e53;--paper:#fbf5ec;--orange:#f5ba75;--mint:#d6eee3;--line:#cfd7c9;font:clamp(16px,1.65vw,19px)/1.45 system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid #bd5525;outline-offset:3px}
+.shell{width:min(100% - 2rem,53rem);margin:auto;padding:1rem 0 2rem}.hero{background:var(--ink);border-radius:1.5rem;color:#fff9e9;padding:clamp(1.15rem,4vw,2rem);position:relative;overflow:hidden}.hero::after{content:"";position:absolute;inset:-7rem -5rem auto auto;width:20rem;height:20rem;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 2rem #ffffff0d,0 0 0 4rem #ffffff09;pointer-events:none}
+.eyebrow{font-weight:800;color:#b9e9d2;letter-spacing:.12em;text-transform:uppercase;font-size:.79rem;margin:0}.hero h1{position:relative;font-size:clamp(2.3rem,7vw,4.15rem);line-height:1.02;letter-spacing:-.06em;margin:.2em 0 .12em}.hero p:last-child{margin:.55rem 0 0;max-width:33rem;color:#f4e9da}.hero .zh{color:var(--orange);font-size:1rem;font-weight:780;letter-spacing:.12em}
+.toolbar,.scorebar{display:flex;justify-content:space-between;align-items:end;gap:.65rem;flex-wrap:wrap;margin:.95rem 0}.selectors,.tools,.score{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}.field label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.18rem}.field{min-width:7rem}select{appearance:none;background:#fffdf7 url("data:image/svg+xml,%3Csvg width='16' height='10' viewBox='0 0 16 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m2 2 6 6 6-6' fill='none' stroke='%23173a36' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .6rem center;padding:.47rem 1.85rem .47rem .55rem;border:1px solid var(--line);border-radius:.67rem;min-height:45px;width:100%}
+.btn{border-radius:.67rem;padding:.48rem .72rem;min-height:45px;background:#fffdf7;border:1px solid var(--line);font-weight:720}.btn.primary{background:var(--jade);color:#fff;border-color:var(--jade)}.btn:disabled{opacity:.55;cursor:default}.chip{background:#eadfd0;border-radius:2rem;padding:.3rem .68rem;font-size:.88rem;white-space:nowrap}.status{font-size:.88rem;margin:0;min-height:1.3em;font-weight:650}.scorebar{align-items:center;margin-bottom:.6rem}
+.board{display:grid;grid-template-columns:repeat(var(--columns,4),minmax(0,1fr));gap:clamp(.35rem,2vw,.68rem)}.card{appearance:none;min-height:clamp(70px,11.5vw,124px);border:2px solid #2c665a;background:repeating-linear-gradient(135deg,#28675a,#28675a 9px,#2c6c5e 9px,#2c6c5e 18px);border-radius:clamp(.65rem,2vw,1.12rem);color:#e7f7e4;box-shadow:0 4px #173a36;display:grid;place-content:center;justify-items:center;gap:.1rem;text-align:center;padding:.28rem;transition:transform .16s,background .15s;user-select:none;-webkit-tap-highlight-color:transparent}.card:active{transform:translateY(2px);box-shadow:0 2px #173a36}.card[data-show="true"]{background:#fffaf0;color:var(--ink);box-shadow:0 3px #d3ad80;border-color:#e3bd8a}.card[data-match="true"]{background:var(--mint);color:var(--ink);box-shadow:0 3px #85a897;border-color:#a9cbbb;cursor:default}.symbol{font-size:clamp(1.75rem,6.5vw,3.8rem);line-height:1.03}.word{font-weight:800;font-size:clamp(.85rem,3vw,1.32rem);line-height:1.12}.done{margin-top:.85rem;border-radius:1.08rem;padding:.85rem;display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;background:#f8dfb8;border:1px solid #e6bd7f}.done p{margin:0;font-weight:760}.hint{font-size:.85rem;color:#455a53;margin:.9rem 0 0}[hidden]{display:none!important}
+@media(max-width:530px){.shell{width:calc(100% - 1.2rem)}.toolbar{align-items:start;flex-direction:column}.tools,.selectors{width:100%}.field{flex:1}.board{grid-template-columns:repeat(4,minmax(0,1fr))}.symbol{font-size:clamp(1.45rem,7.5vw,2.5rem)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="game.js?v=2" defer></script>
+</head>
+<body>
+<main class="shell">
+<header class="hero">
+<p class="eyebrow">Picture pairs <span aria-hidden="true">✦</span></p>
+<h1>Cantonese Match</h1>
+<span class="zh" lang="yue-HK">廣東話配對遊戲</span>
+<p>Flip two cards. Find the matching pictures and hear their names in Cantonese.</p>
+</header>
+<div class="toolbar">
+<div class="selectors">
+<div class="field"><label for="theme">Pictures</label><select id="theme"><option value="animals">Animals</option><option value="foods">Food</option></select></div>
+<div class="field"><label for="pairs">Difficulty</label><select id="pairs"><option value="4">Easy · 4 pairs</option><option value="6">Medium · 6 pairs</option><option value="8">Hard · 8 pairs</option></select></div>
+</div>
+<div class="tools">
+<button class="btn" id="sound" type="button" aria-pressed="true">🔊 Sound on</button>
+<button class="btn" id="hear" type="button" disabled>Hear last word</button>
+<button class="btn" id="backup" type="button" hidden>Use backup audio</button>
+<button class="btn primary" id="new" type="button">New round</button>
+</div>
+</div>
+<div class="scorebar">
+<div class="score"><span class="chip" id="progress">0 / 4 pairs</span><span class="chip" id="moves">0 turns</span></div>
+<p class="status" id="status" role="status">Pick a card to begin.</p>
+</div>
+<div class="board" id="board" aria-label="Matching cards"></div>
+<section class="done" id="done" hidden aria-label="Round complete">
+<p id="result"></p><button type="button" class="btn primary" id="again">Play again</button>
+</section>
+<p class="hint" id="voice-note">No timer. Take your time and listen to each new word.</p>
+</main>
+</body>
+</html>
