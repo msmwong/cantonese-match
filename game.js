@@ -1,7 +1,11 @@
 "use strict";
 const sets = {
   animals:[["🐱","貓","cat"],["🐶","狗","dog"],["🐰","兔仔","rabbit"],["🐘","大象","elephant"],["🐒","馬騮","monkey"],["🦊","狐狸","fox"],["🐼","熊貓","panda"],["🦆","鴨仔","duck"]],
-  foods:[["🍎","蘋果","apple"],["🍌","香蕉","banana"],["🍉","西瓜","watermelon"],["🍇","提子","grapes"],["🍓","士多啤梨","strawberry"],["🍚","飯","rice"],["🥚","雞蛋","egg"],["🍊","橙","orange"]]
+  foods:[["🍎","蘋果","apple"],["🍌","香蕉","banana"],["🍉","西瓜","watermelon"],["🍇","提子","grapes"],["🍓","士多啤梨","strawberry"],["🍚","飯","rice"],["🥚","雞蛋","egg"],["🍊","橙","orange"]],
+  stationery:[["✏️","鉛筆","pencil"],["🖊️","原子筆","ballpoint-pen"],["📏","間尺","ruler"],["✂️","鉸剪","scissors"],["📒","簿","notebook"],["📎","萬字夾","paper-clip"],["🖍️","蠟筆","crayon"],["eraser-icon","擦膠","eraser"]],
+  places:[["🌳","公園","park"],["🏫","學校","school"],["🏡","屋企","home"],["🏥","醫院","hospital"],["📚","圖書館","library"],["🏖️","沙灘","beach"],["🛝","遊樂場","playground"],["🚉","火車站","train-station"]],
+  colours:[["#de323f","紅色","red"],["#2865d5","藍色","blue"],["#f6d52d","黃色","yellow"],["#27a357","綠色","green"],["#f28a26","橙色","orange-colour"],["#9d58cb","紫色","purple"],["#ef86ab","粉紅色","pink"],["#fff","白色","white"]],
+  jobs:[["🩺","醫生","doctor"],["🧑‍⚕️","護士","nurse"],["🧑‍🏫","老師","teacher"],["🧑‍🚒","消防員","firefighter"],["👮","警察","police-officer"],["🧑‍🍳","廚師","chef"],["🧑‍✈️","機師","pilot"],["🧑‍🌾","農夫","farmer"]]
 };
 function shuffle(arr,rng=Math.random){
   const out=arr.slice();
@@ -32,6 +36,14 @@ function makeVoiceSelector(synth){
 }
 if(typeof module!=="undefined")module.exports={sets,deckFor,makeVoiceSelector};
 if(typeof document!=="undefined") run();
+function drawSymbol(node, icon, shown){
+  if(!shown){node.textContent="✦";return;}
+  if(icon.startsWith("#")) {
+    node.classList.add("swatch");node.style.backgroundColor=icon;return;
+  }
+  if(icon==="eraser-icon") {node.classList.add("eraser");return;}
+  node.textContent=icon;
+}
 function run(){
   const el=id=>document.getElementById(id);
   const synth=window.speechSynthesis;
@@ -95,11 +107,11 @@ function run(){
     [...b.children].forEach((button,i)=>{
       const card=s.deck[i], matched=s.matched.has(i), shown=matched||s.open.has(i);
       button.dataset.show=String(shown);button.dataset.match=String(matched);
-      button.setAttribute("aria-label",shown?(matched?"Matched: ":"Face up: ")+card[2]:"Face-down card "+(i+1));
+      button.setAttribute("aria-label",shown?(matched?"Matched: ":"Face up: ")+card[2].replace(/-/g," "):"Face-down card "+(i+1));
       button.setAttribute("aria-disabled",String(matched||s.locked||(waiting&&sound)));
       if(button.dataset.face!==String(shown)){
         button.dataset.face=String(shown);
-        const symbol=document.createElement("span");symbol.className="symbol";symbol.setAttribute("aria-hidden","true");symbol.textContent=shown?card[0]:"✦";
+        const symbol=document.createElement("span");symbol.className="symbol";symbol.setAttribute("aria-hidden","true");drawSymbol(symbol,card[0],shown);
         button.replaceChildren(symbol);
         if(shown){const word=document.createElement("span");word.className="word";word.lang="yue-HK";word.textContent=card[1];button.append(word);}
       }
